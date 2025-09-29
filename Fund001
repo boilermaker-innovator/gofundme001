@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Animals Feed - iTabs Story</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f8f9fa;
+        padding: 20px;
+    }
+
+    .campaign-container {
+        max-width: 400px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .photo-story {
+        position: relative;
+        height: 300px;
+        overflow: hidden;
+    }
+
+    .photo-slide {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .photo-slide.active {
+        opacity: 1;
+    }
+
+    /* Real photos from the campaign */
+    .photo-slide.photo-1 {
+        background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://i.ibb.co/qLL1mqc/horses-drought.jpg');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .photo-slide.photo-2 {
+        background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://i.ibb.co/b5bYrYN/feeding-program.jpg');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .photo-slide.photo-3 {
+        background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://i.ibb.co/0kRPwC2/rescued-cat.jpg');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .photo-slide.photo-4 {
+        background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://i.ibb.co/hJ7Myjm/white-horse.jpg');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .photo-slide.photo-5 {
+        background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://i.ibb.co/nsnrmX2/community-animals.jpg');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .itab-button {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 35px;
+        height: 35px;
+        background: rgba(0, 102, 204, 0.9);
+        color: white;
+        border: 2px solid white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .itab-button:hover {
+        background: rgba(0, 102, 204, 1);
+        transform: scale(1.1);
+    }
+
+    .photo-dots {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+    }
+
+    .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.5);
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .dot.active {
+        background: white;
+    }
+
+    .campaign-info {
+        padding: 20px;
+    }
+
+    .campaign-title {
+        font-size: 24px;
+        font-weight: bold;
+        color: #2d3748;
+        margin-bottom: 10px;
+    }
+
+    .campaign-stats {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+        color: #666;
+    }
+
+    .amount-raised {
+        font-size: 18px;
+        font-weight: bold;
+        color: #2d3748;
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: #e2e8f0;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: #48bb78;
+        width: 1.25%;
+        transition: width 0.3s ease;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn {
+        flex: 1;
+        padding: 14px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-donate {
+        background: #68d391;
+        color: white;
+    }
+
+    .btn-donate:hover {
+        background: #48bb78;
+        transform: translateY(-2px);
+    }
+
+    .btn-share {
+        background: #4299e1;
+        color: white;
+    }
+
+    .btn-share:hover {
+        background: #3182ce;
+        transform: translateY(-2px);
+    }
+
+    .organizer {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #e2e8f0;
+        color: #666;
+        font-size: 14px;
+    }
+
+    /* Simple Popup Styles */
+    .popup-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.7);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+
+    .popup-content {
+        background: white;
+        width: 90%;
+        max-width: 400px;
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+        max-height: 70vh;
+    }
+
+    .popup-header {
+        padding: 20px 20px 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .popup-title {
+        font-size: 20px;
+        font-weight: bold;
+        color: #2d3748;
+    }
+
+    .close-btn {
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: #666;
+        padding: 5px;
+    }
+
+    .popup-body {
+        padding: 0 20px 20px;
+        overflow-y: auto;
+        max-height: 50vh;
+    }
+
+    .popup-body h3 {
+        color: #2d3748;
+        margin-bottom: 15px;
+        font-size: 18px;
+    }
+
+    .popup-body p {
+        color: #4a5568;
+        line-height: 1.6;
+        margin-bottom: 15px;
+    }
+
+    .popup-body ul {
+        color: #4a5568;
+        margin-left: 20px;
+        margin-bottom: 15px;
+    }
+
+    .popup-body li {
+        margin-bottom: 8px;
+    }
+
+    .highlight-box {
+        background: #f7fafc;
+        border-left: 4px solid #0066cc;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 0 8px 8px 0;
+    }
+
+    @media (max-width: 480px) {
+        body {
+            padding: 10px;
+        }
+        
+        .popup-content {
+            width: 95%;
+            max-height: 85vh;
+        }
+        
+        .popup-tab {
+            font-size: 11px;
+            padding: 12px 8px;
+        }
+    }
+</style>
+
+</head>
+<body>
+    <div class="campaign-container">
+        <!-- Photo Story Section -->
+        <div class="photo-story">
+            <div class="photo-slide photo-1 active">
+                <div class="itab-button" onclick="openPopup('drought')">i</div>
+            </div>
+            <div class="photo-slide photo-2">
+                <div class="itab-button" onclick="openPopup('feeding')">i</div>
+            </div>
+            <div class="photo-slide photo-3">
+                <div class="itab-button" onclick="openPopup('rescue')">i</div>
+            </div>
+            <div class="photo-slide photo-4">
+                <div class="itab-button" onclick="openPopup('care')">i</div>
+            </div>
+            <div class="photo-slide photo-5">
+                <div class="itab-button" onclick="openPopup('community')">i</div>
+            </div>
+
+```
+        <div class="photo-dots">
+            <div class="dot active" onclick="showSlide(0)"></div>
+            <div class="dot" onclick="showSlide(1)"></div>
+            <div class="dot" onclick="showSlide(2)"></div>
+            <div class="dot" onclick="showSlide(3)"></div>
+            <div class="dot" onclick="showSlide(4)"></div>
+        </div>
+    </div>
+
+    <!-- Campaign Info -->
+    <div class="campaign-info">
+        <h1 class="campaign-title">Emergency Animals Feed</h1>
+        <div class="campaign-stats">
+            <span class="amount-raised">$500 raised</span>
+            <span>of $40K target</span>
+            <span>• 14 donations</span>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="btn btn-donate" onclick="window.open('https://gofund.me/95de6cb38', '_blank')">Donate Now</button>
+            <button class="btn btn-share" onclick="shareStory()">Share Story</button>
+        </div>
+        
+        <div class="organizer">
+            👤 Tarnia Darling is organizing this fundraiser<br>
+            🛡️ Donation protected
+        </div>
+    </div>
+</div>
+
+<!-- Popup Overlay -->
+<div class="popup-overlay" id="popupOverlay">
+    <div class="popup-content">
+        <div class="popup-header">
+            <h2 class="popup-title" id="popupTitle">Story Details</h2>
+            <button class="close-btn" onclick="closePopup()">&times;</button>
+        </div>
+        
+        <div class="popup-body" id="popupBody">
+            <!-- Simple content will be loaded here -->
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+
+    const slides = document.querySelectorAll('.photo-slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(index) {
+        // Hide all slides
+        slides.forEach(slide => slide.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+
+        // Show selected slide
+        slides[index].classList.add('active');
+        dots[index].classList.add('active');
+        currentSlide = index;
+    }
+
+    // Auto-advance slides every 4 seconds
+    function autoAdvance() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+    }
+
+    let autoTimer = setInterval(autoAdvance, 4000);
+
+    // Pause auto-advance on hover
+    document.querySelector('.photo-story').addEventListener('mouseenter', () => {
+        clearInterval(autoTimer);
+    });
+
+    document.querySelector('.photo-story').addEventListener('mouseleave', () => {
+        autoTimer = setInterval(autoAdvance, 4000);
+    });
+
+    // Touch/swipe support
+    let startX = 0;
+    let endX = 0;
+
+    document.querySelector('.photo-story').addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+    });
+
+    document.querySelector('.photo-story').addEventListener('touchend', (e) => {
+        endX = e.changedTouches[0].clientX;
+        handleSwipe();
+    });
+
+    function handleSwipe() {
+        const swipeThreshold = 50;
+        const diff = startX - endX;
+
+        if (Math.abs(diff) > swipeThreshold) {
+            if (diff > 0) {
+                // Swiped left - next slide
+                currentSlide = (currentSlide + 1) % slides.length;
+            } else {
+                // Swiped right - previous slide
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            }
+            showSlide(currentSlide);
+        }
+    }
+
+    function openPopup(type) {
+        document.getElementById('popupOverlay').style.display = 'flex';
+        
+        const popupBody = document.getElementById('popupBody');
+        const popupTitle = document.getElementById('popupTitle');
+
+        // Simple content for each photo - no tabs, just essential info
+        const content = {
+            'drought': {
+                title: 'Drought Crisis',
+                body: `
+                    <h3>What's Happening</h3>
+                    <p>These horses are facing the worst drought in decades. Farmers can't afford feed, so animals like these end up at rescue shelters.</p>
+                    
+                    <div class="highlight-box">
+                        <strong>Crisis Level:</strong> 200+ animals need emergency feed this week
+                    </div>
+                    
+                    <h3>Your Donation Impact</h3>
+                    <ul>
+                        <li><strong>$25</strong> feeds one horse for 2 days</li>
+                        <li><strong>$75</strong> feeds one horse for a week</li>
+                        <li><strong>$300</strong> feeds one horse for a month</li>
+                    </ul>
+                    
+                    <p>Every dollar goes directly to buying hay and feed. No administration costs.</p>
+                `
+            },
+            'feeding': {
+                title: 'Feeding Program',
+                body: `
+                    <h3>Before & After Care</h3>
+                    <p>This shows the incredible transformation when malnourished animals receive proper nutrition and care.</p>
+                    
+                    <div class="highlight-box">
+                        <strong>Daily Needs:</strong> 50 bales of hay + 8 bags of feed = $1,530
+                    </div>
+                    
+                    <h3>What Your Money Buys</h3>
+                    <ul>
+                        <li><strong>Hay:</strong> $25 per bale (main food source)</li>
+                        <li><strong>Horse feed:</strong> $35 per bag (supplements)</li>
+                        <li><strong>Fresh water:</strong> $200 per truck delivery</li>
+                    </ul>
+                    
+                    <p>95% of rescued animals return to full health with proper feeding.</p>
+                `
+            },
+            'rescue': {
+                title: 'All Animals Welcome',
+                body: `
+                    <h3>Not Just Horses</h3>
+                    <p>While horses are their specialty, EP Healing Shelter rescues cats, dogs, and all farm animals in crisis.</p>
+                    
+                    <div class="highlight-box">
+                        <strong>This Year:</strong> 127 animals rescued and rehabilitated
+                    </div>
+                    
+                    <h3>Rescue Costs</h3>
+                    <ul>
+                        <li><strong>Emergency transport:</strong> $200 per mission</li>
+                        <li><strong>Veterinary care:</strong> $300 per animal</li>
+                        <li><strong>Food & shelter:</strong> $45 per week per animal</li>
+                    </ul>
+                    
+                    <p>No animal is turned away due to species or size - every life matters.</p>
+                `
+            },
+            'care': {
+                title: 'Individual Attention',
+                body: `
+                    <h3>Personal Care</h3>
+                    <p>Every animal gets individual attention. This isn't a factory - each has their own recovery plan and receives personal care.</p>
+                    
+                    <div class="highlight-box">
+                        <strong>Personal Touch:</strong> Each animal has its own story and care plan
+                    </div>
+                    
+                    <h3>Individual Care Costs</h3>
+                    <ul>
+                        <li><strong>Vet checkups:</strong> $80 per month</li>
+                        <li><strong>Specialized diet:</strong> $45 per week</li>
+                        <li><strong>Grooming & care:</strong> $60 per month</li>
+                    </ul>
+                    
+                    <p>Personal attention leads to faster recovery and better long-term outcomes.</p>
+                `
+            },
+            'community': {
+                title: 'Community Wide',
+                body: `
+                    <h3>Helping Everyone</h3>
+                    <p>The shelter helps animals across the entire region, not just those they can house. Mobile vet visits and feed distribution reach remote farms.</p>
+                    
+                    <div class="highlight-box">
+                        <strong>Regional Impact:</strong> Supporting 200+ animals across 50+ properties
+                    </div>
+                    
+                    <h3>Community Services</h3>
+                    <ul>
+                        <li><strong>Mobile vet visits:</strong> $300 per remote property</li>
+                        <li><strong>Feed distribution:</strong> $500 per week</li>
+                        <li><strong>Water delivery:</strong> $800 per week</li>
+                    </ul>
+                    
+                    <p>Your donation helps the entire rural community, not just shelter animals.</p>
+                `
+            }
+        };
+
+        popupTitle.textContent = content[type].title;
+        popupBody.innerHTML = content[type].body;
+    }
+
+    function closePopup() {
+        document.getElementById('popupOverlay').style.display = 'none';
+    }
+
+    function shareStory() {
+        if (navigator.share) {
+            navigator.share({
+                title: 'Emergency Animals Feed - Visual Story',
+                text: 'See how your donation helps rescue animals during the drought crisis. Click the blue "i" buttons to learn more.',
+                url: window.location.href
+            });
+        } else {
+            const url = window.location.href;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('Story link copied to clipboard! Share it to help more animals.');
+            });
+        }
+    }
+
+    // Close popup when clicking outside
+    document.getElementById('popupOverlay').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('popupOverlay')) {
+            closePopup();
+        }
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (document.getElementById('popupOverlay').style.display === 'flex') {
+            if (e.key === 'Escape') {
+                closePopup();
+            }
+            return;
+        }
+
+        if (e.key === 'ArrowLeft') {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        } else if (e.key === 'ArrowRight') {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+    });
+</script>
+
+</body>
+</html>
